@@ -1,4 +1,3 @@
-# gitleaks-playbook
 # Playbook Gitleaks — Detección de secretos en Git
 
 Guía práctica para entender, instalar y probar Gitleaks en una máquina virtual Debian 13 sobre Proxmox, y para usarlo con repositorios de GitHub.
