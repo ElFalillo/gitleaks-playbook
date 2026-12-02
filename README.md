@@ -13,8 +13,7 @@ Guía práctica para entender, instalar y probar Gitleaks en una máquina virtua
 7. [Comandos favoritos](#comandos-favoritos)
 8. [Problemas frecuentes y soluciones](#problemas-frecuentes-y-soluciones)
 9. [Qué hacer si aparece un secreto real](#qué-hacer-si-aparece-un-secreto-real)
-10. [Limpieza](#limpieza)
-11. [Fuentes](#fuentes)
+10. [Fuentes](#fuentes)
 
 ---
 
@@ -338,25 +337,6 @@ Borrar el secreto del código no basta: ya está en el historial y en todas las 
 3. **Mover la clave fuera del código**: variables de entorno o un gestor de secretos.
 4. **Limpiar el historial (opcional)** con herramientas como `git filter-repo`. Reescribe el historial y obliga a todos a volver a clonar, así que solo es útil después del paso 1.
 5. **Activar la prevención**: el hook pre-commit en local y Gitleaks en GitHub Actions.
-
-## Limpieza
-
-La forma más rápida es restaurar el snapshot desde el host Proxmox:
-
-```bash
-qm rollback <VMID> antes-gitleaks
-```
-
-Para desinstalar a mano:
-
-```bash
-sudo rm -f /usr/local/bin/gitleaks
-rm -rf ~/lab-gitleaks ~/auditoria
-gh auth logout
-```
-
-- Borra el ejecutable y las carpetas de pruebas.
-- `gh auth logout` cierra la sesión de GitHub en la VM.
 
 ## Fuentes
 
